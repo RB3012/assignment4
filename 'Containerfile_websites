@@ -1,0 +1,10 @@
+FROM fedora:latest
+RUN dnf update
+RUN dnf install pip \
+    && dnf install httpd
+COPY website1.html /var/www/html/
+COPY website2.html /var/www/html/
+LABEL website=1
+LABEL website=1
+EXPOSE 80
+ENTRYPOINT httpd -D FOREGROUND
